@@ -43,3 +43,18 @@ def calculate_base_100(prices):
         )
 
     return result
+
+
+def calculate_daily_returns(prices):
+    returns = []
+
+    for previous, current in zip(prices[:-1], prices[1:], strict=True):
+        returns.append(
+            {
+                "date": current["date"],
+                "ticker": current["ticker"],
+                "return": (current["close"] / previous["close"] - 1) * 100,
+            }
+        )
+
+    return returns
