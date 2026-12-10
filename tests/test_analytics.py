@@ -49,3 +49,36 @@ def test_base_100():
 
     assert result[0]["value"] == pytest.approx(100)
     assert result[1]["value"] == pytest.approx(110)
+
+
+@pytest.fixture
+def single_observation():
+    return [{"date": "2026-09-01", "ticker": "AAPL", "close": 100.0}]
+
+
+def test_period_return_single_observation(single_observation):
+    assert calculate_period_return(single_observation) == pytest.approx(0)
+
+
+def test_base_100_single_observation(single_observation):
+    result = calculate_base_100(single_observation)
+    assert len(result) == 1
+    assert result[0]["value"] == pytest.approx(100)
+
+
+def test_period_return_zero_initial_price():
+    prices = [{"close": 0.0}, {"close": 110.0}]
+    with pytest.raises(ZeroDivisionError):
+        calculate_period_return(prices)
+
+
+@pytest.mark.parametrize(
+    "instrument, benchmark, expected",
+    [
+        (5, 8, -3),
+        (4, 4, 0),
+        (-2, -5, 3),
+    ],
+)
+def test_relative_performance_multiple_cases(instrument, benchmark, expected):
+    assert calculate_relative_performance(instrument, benchmark) == pytest.approx(expected)
