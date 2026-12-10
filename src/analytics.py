@@ -49,6 +49,9 @@ def calculate_daily_returns(prices):
     returns = []
 
     for previous, current in zip(prices[:-1], prices[1:], strict=True):
+        if previous["ticker"] != current["ticker"]:
+            raise ValueError("Daily returns require a single instrument")
+
         returns.append(
             {
                 "date": current["date"],
