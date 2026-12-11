@@ -1,6 +1,6 @@
-from pathlib import Path
 import csv
 import json
+from pathlib import Path
 
 from analytics import (
     align_series,

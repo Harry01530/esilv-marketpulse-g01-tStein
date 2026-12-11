@@ -1,5 +1,5 @@
-from dash import Dash, dcc, html
 import plotly.graph_objects as go
+from dash import Dash, dcc, html
 
 from main import build_market_snapshot
 
@@ -35,7 +35,12 @@ performance = html.Div(
     [
         html.Div([html.H3("Instrument Return"), html.P(f"{instrument_return:+.2f}%")]),
         html.Div([html.H3("Benchmark Return"), html.P(f"{benchmark_return:+.2f}%")]),
-        html.Div([html.H3("Relative Performance"), html.P(f"{relative_performance:+.2f} pts")]),
+        html.Div(
+            [
+                html.H3("Relative Performance"),
+                html.P(f"{relative_performance:+.2f} pts"),
+            ]
+        ),
     ],
     style={"display": "flex", "gap": "48px"},
 )
