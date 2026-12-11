@@ -1,5 +1,4 @@
 mkdir -p rendu_tp/Yassine/TD10/captures
-cat > rendu_tp/Yassine/TD10/README.md <<'EOF'
 # TD10 — Bloomberg Provider
 
 ## Objective
@@ -72,4 +71,3 @@ The shared application boundary is:
 build_market_snapshot(...)
 
 TD11 will consume this snapshot without creating a second provider or analytics path.
-EOF
