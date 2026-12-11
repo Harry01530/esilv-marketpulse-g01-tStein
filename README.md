@@ -66,3 +66,32 @@ terminal (main.py)    dashboard (dashboard.py)
 ## Evidence
 
 Checkpoint evidence is stored under `evidence/checkpoint-<letter>/<github-username>/`.
+
+## Code Quality and Unit Tests
+
+- Install dependencies: `python -m pip install -r requirements.txt -r requirements-dev.txt`
+- Check code quality: `ruff check .`
+- Check formatting: `ruff format --check .`
+- Run unit tests: `pytest -q`
+
+## CI/CD
+
+- CI workflow: `.github/workflows/ci.yml`
+- Release workflow: `.github/workflows/release.yml`
+- Lint and formatting checks.
+- Unit tests and Docker build.
+- Docker image publication to GHCR after successful CI on main.
+
+## Automatic Semantic Versioning
+
+Version calculation: `scripts/next_version.sh`.
+
+- fix: PATCH increment.
+- feat: MINOR increment.
+- feat!: or BREAKING CHANGE: MAJOR increment.
+- docs, ci, test and chore: no release unless breaking.
+
+New version tags use MAJOR.MINOR.PATCH without a v prefix.
+Historical tags are preserved.
+
+Validated versions: 1.1.0, 1.1.1 and 2.0.0.
