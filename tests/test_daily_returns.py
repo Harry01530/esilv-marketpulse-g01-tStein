@@ -14,7 +14,7 @@ def test_daily_returns():
     assert len(result) == 1
     assert result[0]["date"] == "2026-09-02"
     assert result[0]["ticker"] == "AAPL"
-    assert result[0]["return"] == pytest.approx(10)
+    assert result[0]["return_pct"] == pytest.approx(10)
 
 
 def test_daily_returns_mixed_instruments():
