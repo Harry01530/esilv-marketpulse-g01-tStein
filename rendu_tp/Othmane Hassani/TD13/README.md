@@ -1,77 +1,139 @@
-# TD13 - CI/CD
+# TD13 - CI/CD et versionnement automatique
 
-## Integration continue (CI)
+## 1. Integration continue
 
-- Verification de la qualite du code avec Ruff.
-- Execution de 5 tests unitaires avec Pytest.
+- Workflow : .github/workflows/ci.yml
+- Python 3.12.
+- Ruff : regles E, F, I, B et UP.
+- Verification du lint et du formatage.
+- Job test execute uniquement apres le succes du lint.
 - Construction automatique de l'image Docker.
 
-## Livraison continue (CD)
+## 2. Tests unitaires
 
-- Publication automatique sur GitHub Container Registry.
-- Publication uniquement sur main si la CI reussit.
-- Utilisation de GitHub Actions.
+13 tests unitaires repartis dans :
+- tests/test_analytics.py
+- tests/test_daily_returns.py
 
-## Resultats
+Couverture :
+- Cas nominaux.
+- Valeurs connues.
+- Cas limites.
+- Cas d'erreur.
+- Bonus pytest.fixture.
+- Bonus pytest.mark.parametrize.
 
-- Ruff : All checks passed.
-- Pytest : 5 passed.
-- Docker build : Success.
-- Docker publication : Success.
-- Telechargement et execution de l'image GHCR : Success.
+Resultat final : 13 passed.
 
-## Contribution personnelle
+## 3. Validation des echecs volontaires
 
-- Creation du Dockerfile.
-- Creation des tests unitaires.
-- Configuration de Ruff et Pytest.
-- Creation du workflow CI/CD.
-- Pull Request #24.
+Lint :
+- Ajout volontaire d'un import os inutilise.
+- Erreurs F401 et I001.
+- CI rouge, puis verte apres correction.
+- PR #30.
 
-## Validation
+Tests :
+- Remplacement volontaire d'une soustraction par une addition.
+- Ruff reste vert.
+- Pytest : 4 failed, 7 passed.
+- Retour au vert apres correction.
+- PR #31.
 
-Le dashboard fonctionne dans un conteneur Docker.
-Le pipeline complet a ete valide sur main.
+## 4. Livraison continue
 
-PR : https://github.com/Harry01530/esilv-marketpulse-g01-tStein/pull/24
+- Workflow : .github/workflows/release.yml
+- Reutilisation du workflow ci.yml.
+- Publication Docker sur GitHub Container Registry.
+- Publication sur main apres succes de la CI.
+- Image Docker testee lors du TD13 initial.
 
-Pipeline : https://github.com/Harry01530/esilv-marketpulse-g01-tStein/actions/runs/45967100985
+## 5. Versionnement automatique
 
-## Tests unitaires
+Script executable : scripts/next_version.sh.
 
-Les 5 tests sont dans tests/test_analytics.py :
+Le script analyse les Conventional Commits depuis le dernier tag.
 
-- test_index_by_date
-- test_align_series
-- test_period_return
-- test_relative_performance
-- test_base_100
+- fix: increment PATCH.
+- feat: increment MINOR.
+- feat!: increment MAJOR.
+- docs, test, ci et chore: aucun nouveau tag.
 
-## Versionnement
+Les nouveaux tags sont generes sans prefixe v.
+Les anciens tags sont conserves pour respecter l'historique.
 
-- Tag manuel : v1.0.0 (commit 5b54ad2).
-- Tag automatique : v1.0.1 (commit a2f9afd).
+## 6. Validation SemVer
 
-## Bonus
+| PR | Type | Resultat |
+|---|---|---|
+| #32 | ci: | Aucun tag |
+| #33 | feat: | 1.1.0 |
+| #34 | fix: | 1.1.1 |
+| #35 | docs: | Aucun tag |
+| #37 | feat!: | 2.0.0 |
 
-- Utilisation de commits conventionnels : feat, fix, docs.
-- Creation du script Shell scripts/create_tag.sh.
-- Detection du dernier tag de version.
-- Incrementation automatique du numero PATCH.
-- Validation locale avec --dry-run.
-- Creation automatique du tag apres la reussite du CI/CD sur main.
+Les trois nouveaux tags sont annotes et crees automatiquement
+par github-actions[bot].
 
-## Validation du bonus
+## 7. Contributions personnelles
 
-- Les trois jobs GitHub Actions ont reussi.
-- Le tag v1.0.1 a ete cree automatiquement.
-- Les deux tags sont presents sur GitHub.
+- Dockerfile et publication GHCR : PR #24.
+- Premier versionnement automatique : PR #28.
+- Configuration Ruff : PR #30.
+- Tests unitaires : PR #31.
+- Nouveau workflow Release : PR #32.
+- Rendements journaliers : PR #33.
+- Gestion des instruments differents : PR #34.
+- Documentation CI/CD : PR #35.
+- Changement incompatible return_pct : PR #37.
 
-PR : https://github.com/Harry01530/esilv-marketpulse-g01-tStein/pull/28
+## 8. Liens de validation
 
-Pipeline : https://github.com/Harry01530/esilv-marketpulse-g01-tStein/actions/runs/45979719478
+Lint en echec :
+https://github.com/Harry01530/esilv-marketpulse-g01-tStein/actions/runs/48506773252
 
-## Captures supplementaires
+Tests en echec :
+https://github.com/Harry01530/esilv-marketpulse-g01-tStein/actions/runs/48508910283
 
+MINOR :
+https://github.com/Harry01530/esilv-marketpulse-g01-tStein/actions/runs/48513685327
+
+PATCH :
+https://github.com/Harry01530/esilv-marketpulse-g01-tStein/actions/runs/48515933539
+
+Documentation sans tag :
+https://github.com/Harry01530/esilv-marketpulse-g01-tStein/actions/runs/48743105583
+
+MAJOR :
+https://github.com/Harry01530/esilv-marketpulse-g01-tStein/actions/runs/48746533251
+
+## 9. Captures justificatives
+
+Validation initiale du 27 novembre :
+- capture_ci.png
+- capture_cicd_success.png
+- capture_docker_dashboard.png
+- capture_docker_terminal.png
+- capture_ghcr.png
 - capture_automatic_tag.png
 - capture_versions.png
+
+Validation de la version corrigee :
+- capture_lint_failure.png
+- capture_test_failure.png
+- capture_minor.png
+- capture_patch.png
+- capture_docs_no_tag.png
+- capture_major.png
+
+## 10. Etat final
+
+- Ruff : All checks passed.
+- Pytest : 13 passed.
+- Docker build et publication : Success.
+- Version validee : 2.0.0.
+- Resultats financiers historiques preserves.
+- Protection de main : en attente de configuration par le proprietaire.
+- Blocage obligatoire du merge : reste a valider.
+- Reviews demandees sur les PR correctives, sans approbation
+  enregistree avant leur fusion.
