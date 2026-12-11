@@ -56,7 +56,7 @@ def calculate_daily_returns(prices):
             {
                 "date": current["date"],
                 "ticker": current["ticker"],
-                "return": (current["close"] / previous["close"] - 1) * 100,
+                "return_pct": (current["close"] / previous["close"] - 1) * 100,
             }
         )
 
