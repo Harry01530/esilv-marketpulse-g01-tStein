@@ -66,3 +66,15 @@ terminal (main.py)    dashboard (dashboard.py)
 ## Evidence
 
 Checkpoint evidence is stored under `evidence/checkpoint-<letter>/<github-username>/`.
+
+
+
+
+
+
+## Continuous Integration & Automatic Releases
+
+This repository enforces automated quality gates and semantic versioning via GitHub Actions:
+
+- **CI Workflow (`.github/workflows/ci.yml`):** triggered on every pull request and non-`main` push. Runs `ruff check .` and `ruff format --check .` in the `lint` job, followed by `pytest -q` in the `test` job.
+- **Release Workflow (`.github/workflows/release.yml`):** triggered on every merge into `main`. Re-runs the CI workflow, computes the next SemVer tag via `scripts/next_version.sh` from Conventional Commits (`feat:` → minor, `fix:` → patch, `feat!:` → major), and creates an annotated Git tag when applicable.
