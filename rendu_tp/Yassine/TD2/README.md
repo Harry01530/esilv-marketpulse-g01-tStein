@@ -1,4 +1,3 @@
-cat > rendu_tp/Yassine/TD2/README.md <<'EOF'
 # TD02 - Python + CSV / JSON
 
 ## Objectif
@@ -52,4 +51,3 @@ et d'éviter la répétition des traitements.
 ## Captures d'écran
 
 Les captures des résultats Python sont à placer dans captures/.
-EOF

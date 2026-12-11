@@ -1,4 +1,3 @@
-cat > rendu_tp/Yassine/TD9/README.md <<'EOF'
 # TD9 — Bloomberg Introduction
 
 ## Objective
@@ -36,4 +35,3 @@ The sample keys are teaching wrapper keys, not Bloomberg LIVE field mnemonics.
 The expected canonical structure uses the fields `date`, `ticker`, `open`, `high`, `low`, `close`, and `volume`.
 
 Prices should be normalized to floats, volume to integers, and canonical tickers preserved as `AAPL` and `SP500`.
-EOF

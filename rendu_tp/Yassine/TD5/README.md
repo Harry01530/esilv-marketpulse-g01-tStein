@@ -1,4 +1,3 @@
-cat > rendu_tp/Yassine/TD5/README.md <<'EOF'
 # TD05 - Remote Branch + Pull Request
 
 ## Objectif
@@ -75,4 +74,3 @@ dans un projet collaboratif.
 
 Les captures de la Pull Request et de Files changed
 sont à placer dans captures/.
-EOF

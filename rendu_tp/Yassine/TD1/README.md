@@ -1,4 +1,3 @@
-cat > rendu_tp/Yassine/TD1/README.md <<'EOF'
 # TD01 - Bootstrap + Linux
 
 ## Objectif
@@ -47,4 +46,3 @@ l'environnement Linux et l'exécution d'un programme Python.
 ## Captures d'écran
 
 Les captures de l'exécution sont à placer dans captures/.
-EOF

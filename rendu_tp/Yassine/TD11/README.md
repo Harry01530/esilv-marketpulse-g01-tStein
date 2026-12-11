@@ -1,4 +1,3 @@
-cat > rendu_tp/Yassine/TD11/README.md <<'EOF'
 # TD11 - Dash Dashboard
 
 ## Objective
@@ -21,4 +20,3 @@ Build a visual dashboard for MarketPulse using Dash and Plotly.
 
 ## Screenshot
 See the `captures/` directory.
-EOF

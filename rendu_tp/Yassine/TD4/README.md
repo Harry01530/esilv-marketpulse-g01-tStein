@@ -1,4 +1,3 @@
-cat > rendu_tp/Yassine/TD4/README.md <<'EOF'
 # TD04 - Branches + Merge
 
 ## Objectif
@@ -71,4 +70,3 @@ et de contrôler leur intégration dans le projet.
 
 Les captures des dates, des branches et du merge
 sont à placer dans captures/.
-EOF

@@ -1,4 +1,3 @@
-cat > rendu_tp/Yassine/TD6/README.md <<'EOF'
 # TD06 - Code Review
 
 ## Objectif
@@ -76,4 +75,3 @@ et permet de travailler efficacement en équipe.
 
 Les captures des commentaires, de la revue
 et de son résultat sont à placer dans captures/.
-EOF

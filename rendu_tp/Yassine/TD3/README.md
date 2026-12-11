@@ -1,4 +1,3 @@
-cat > rendu_tp/Yassine/TD3/README.md <<'EOF'
 # TD03 - Git Local Workflow
 
 ## Objectif
@@ -61,4 +60,3 @@ et posséder un message explicite.
 
 Les captures du statut Git et de l'historique
 sont à placer dans captures/.
-EOF
