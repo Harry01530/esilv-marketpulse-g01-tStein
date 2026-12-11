@@ -125,6 +125,7 @@ Validation de la version corrigee :
 - capture_patch.png
 - capture_docs_no_tag.png
 - capture_major.png
+- capture_merge_blocked.png
 
 ## 10. Etat final
 
@@ -133,7 +134,27 @@ Validation de la version corrigee :
 - Docker build et publication : Success.
 - Version validee : 2.0.0.
 - Resultats financiers historiques preserves.
-- Protection de main : en attente de configuration par le proprietaire.
-- Blocage obligatoire du merge : reste a valider.
+- Protection de main : activee, avec lint et test obligatoires.
+- Blocage obligatoire du merge : valide avec la PR #43.
 - Reviews demandees sur les PR correctives, sans approbation
   enregistree avant leur fusion.
+
+
+## 11. Validation de la protection de main
+
+- Approbation obligatoire avant fusion.
+- Controles lint et test obligatoires.
+- PR #40 : approbation de Stein avant fusion.
+- PR #43 : ajout temporaire d'un test volontairement incorrect.
+- Ruff : succes.
+- Pytest : 1 failed, 13 passed.
+- Erreur attendue : assert 6 == 999.
+- Fusion bloquee : test obligatoire en echec et absence d'approbation.
+- PR fermee sans fusion et branche distante supprimee.
+- Aucun test incorrect integre dans main.
+- Validation finale : 13 passed.
+
+Preuves :
+- https://github.com/Harry01530/esilv-marketpulse-g01-tStein/pull/40
+- https://github.com/Harry01530/esilv-marketpulse-g01-tStein/pull/43
+- capture_merge_blocked.png
